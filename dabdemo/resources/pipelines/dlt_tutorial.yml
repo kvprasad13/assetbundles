@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    pipeline_dlt_tutorials:
+      name: dlt_tutorials
+      libraries:
+        - glob:
+            include: ../../src/dlt_tutorial_files/transformations_source_code/**
+      schema: ${var.schema_name}
+      continuous: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog_name}
+      serverless: true
+      root_path: ../../src/dlt_tutorial_files
+      parent_path: /Workspace/Users/${workspace.current_user.userName}

@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    sample_demo_job:
+      name: sample_demo_job
+      tasks:
+        - task_key: hello_world
+          notebook_task:
+            notebook_path: ../../src/jobs/sample_demo_job_files/hello_world.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog_name}
+        - name: schema_name
+          default: ${var.schema_name}
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/${workspace.current_user.userName}/asset_bundles/dabdemo
